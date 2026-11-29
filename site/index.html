@@ -1,0 +1,94 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Find the only path to the target in this daily fraction puzzle. Play in your browser and share your result without spoiling the route.">
+  <meta name="theme-color" content="#f5f2e9">
+  <title>Rational Route · Daily fraction puzzle</title>
+  <link rel="stylesheet" href="./style.css">
+  <script type="module" src="./game.mjs"></script>
+</head>
+<body>
+  <header class="site-header">
+    <div class="header-inner">
+      <a class="brand" href="./">
+        <span class="brand-mark" aria-hidden="true"><i></i><i></i><i></i></span>
+        <span>Rational Route</span>
+      </a>
+      <nav aria-label="Game modes">
+        <button id="daily" type="button" aria-pressed="true">Daily</button>
+        <button id="practice" type="button" aria-pressed="false">Practice</button>
+        <button id="rules" class="rules" type="button" aria-haspopup="dialog">How to play</button>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <header class="intro">
+      <p class="challenge" id="challenge"></p>
+      <h1>Reach the target.</h1>
+      <p>Follow a path from Start to Finish. Each tile changes your number.</p>
+    </header>
+
+    <div class="game-layout">
+      <section class="board-shell" aria-label="Puzzle">
+        <div class="board-heading">
+          <span>Route board</span>
+          <button id="swap" type="button" hidden></button>
+        </div>
+        <div id="board" class="board" role="group" tabindex="0" aria-label="Four by four puzzle board" aria-describedby="board-instructions"></div>
+        <p id="board-instructions" class="board-instructions">Move up, down, left or right. Use each tile once.</p>
+      </section>
+
+      <section class="values" aria-label="Puzzle values">
+        <div>
+          <p>Current value</p>
+          <span class="score" id="value">—</span>
+        </div>
+        <div class="target">
+          <p>Target</p>
+          <span class="score" id="target">—</span>
+        </div>
+      </section>
+
+      <section class="controls" aria-label="Route controls">
+        <div class="moves"><span>Moves used</span><strong id="moves">0 / 8</strong></div>
+        <div class="meter" id="meter" aria-hidden="true"></div>
+        <div class="actions">
+          <button id="undo" type="button" disabled>Undo</button>
+          <button id="reset" type="button" disabled>Reset</button>
+          <button id="hint" type="button">Hint</button>
+        </div>
+        <p id="status" class="status" role="status">Choose a tile next to Start.</p>
+        <button id="share" class="share" type="button" hidden>Copy result</button>
+        <div class="share-fallback" id="share-fallback" hidden>
+          <label for="share-text">Copy this result to share it.</label>
+          <textarea id="share-text" rows="3" readonly></textarea>
+        </div>
+        <p id="streak" class="streak"></p>
+      </section>
+    </div>
+
+    <noscript><p>Enable JavaScript to play Rational Route.</p></noscript>
+    <footer class="footer">
+      <span>New daily puzzle at midnight in Dubai.</span>
+      <a href="https://github.com/vxxqv/rational-route">Source on GitHub <span aria-hidden="true">↗</span></a>
+    </footer>
+  </main>
+
+  <dialog id="help" aria-labelledby="rules-heading">
+    <form method="dialog">
+      <h2 id="rules-heading">How to play</h2>
+      <ol>
+        <li>Begin with the number on Start. Select a neighboring tile to apply its operation immediately.</li>
+        <li>Move horizontally or vertically. Each tile can be used once per route.</li>
+        <li>Reach Finish in 8 moves or fewer with the exact target value. Finish uses a move and leaves the value as it is.</li>
+      </ol>
+      <p>An operation applies to your current value. For example, <strong>2 + ½ → 2½</strong>, then <strong>×2 → 5</strong>.</p>
+      <p>Focus the board to use the arrow keys. Press Backspace to undo.</p>
+      <button type="submit" autofocus>Back to the puzzle</button>
+    </form>
+  </dialog>
+</body>
+</html>
